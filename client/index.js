@@ -9,6 +9,7 @@ import { WebSocketServer } from 'ws'
 import { createLiveSync } from './lib/live-sync.js'
 import { createDocumentRoutes } from './routes/documents.js'
 import { createChatRoutes } from './routes/chat.js'
+import { createAiRoutes } from './routes/ai.js'
 import { createMiscRoutes } from './routes/misc.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -35,6 +36,7 @@ const liveSync = createLiveSync({ broadcast })
 
 app.use('/api', createDocumentRoutes(liveSync))
 app.use('/api', createChatRoutes())
+app.use('/api', createAiRoutes())
 app.use('/api', createMiscRoutes({ __dirname, port: PORT }))
 
 // SPA fallback for production

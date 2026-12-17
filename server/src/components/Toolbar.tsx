@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { ActiveFormats, EditorHandle } from './editor-types'
+import WritingMenu from './WritingMenu'
 
 interface ToolbarProps {
   editorRef: React.RefObject<EditorHandle>
@@ -393,6 +394,10 @@ export default function Toolbar({ editorRef, activeFormats }: ToolbarProps) {
       </TBtn>
       <LinkButton editorRef={editorRef} />
 
+      <Divider />
+
+      {/* ── AI Writing Tools ───────────────────────────────────── */}
+      <WritingMenu editorRef={editorRef} />
 
     </div>
   )

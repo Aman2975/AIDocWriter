@@ -50,4 +50,10 @@ export interface EditorHandle {
   focus(): void
   /** Returns the currently selected text, or '' if nothing is selected. */
   getSelection(): string
+  /** Returns the selected text range, or the current paragraph line when no selection exists. */
+  getTargetRange(): { text: string; from: number; to: number; scope: 'selection' | 'paragraph' }
+  /** Replace a specific document range cleanly (preserves undo history). */
+  replaceRange(from: number, to: number, text: string): void
+  /** Return the entire markdown body. */
+  getFullText(): string
 }

@@ -1,17 +1,17 @@
 import { Router } from 'express'
-import Anthropic from '@anthropic-ai/sdk'
+import { createAnthropicClient, getAiModel, isAiConfigured } from '../lib/anthropic.js'
 
 export function createChatRoutes() {
   const router = Router()
 
   // GET /api/chat — enabled when ANTHROPIC_API_KEY is set
   router.get('/chat', (_req, res) => {
-    res.json({ enabled: !!process.env.ANTHROPIC_API_KEY })
+    res.json({ enabled: isAiConfigured() })
   })
 
   // POST /api/chat — stream assistant reply via SSE
   router.post('/chat', async (req, res) => {
-    if (!process.env.ANTHROPIC_API_KEY) {
+    if (!isAiConfigured()) {
       return res.status(503).json({ error: 'ANTHROPIC_API_KEY is not configured' })
     }
 
@@ -31,12 +31,10 @@ export function createChatRoutes() {
     res.setHeader('Connection', 'keep-alive')
 
     try {
-      const clientOpts = { apiKey: process.env.ANTHROPIC_API_KEY }
-      if (process.env.ANTHROPIC_BASE_URL) clientOpts.baseURL = process.env.ANTHROPIC_BASE_URL
-      const client = new Anthropic(clientOpts)
+      const client = createAnthropicClient()
 
       const stream = client.messages.stream({
-        model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
+        model: getAiModel(),
         max_tokens: 1024,
         system,
         messages: messages.map(m => ({ role: m.role, content: m.content })),

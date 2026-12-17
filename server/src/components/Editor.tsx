@@ -344,6 +344,32 @@ const Editor = forwardRef<EditorHandle, Props>(function Editor(
       const { from, to } = view.state.selection.main
       return from === to ? '' : view.state.doc.sliceString(from, to)
     },
+    getTargetRange() {
+      const view = viewRef.current
+      if (!view) return { text: '', from: 0, to: 0, scope: 'selection' as const }
+      const { from, to } = view.state.selection.main
+      if (from !== to) {
+        return { text: view.state.doc.sliceString(from, to), from, to, scope: 'selection' as const }
+      }
+      const line = view.state.doc.lineAt(from)
+      return { text: line.text, from: line.from, to: line.to, scope: 'paragraph' as const }
+    },
+    replaceRange(from, to, text) {
+      const view = viewRef.current
+      if (!view) return
+      const docLen = view.state.doc.length
+      const safeFrom = Math.max(0, Math.min(from, docLen))
+      const safeTo = Math.max(safeFrom, Math.min(to, docLen))
+      view.dispatch({
+        changes: { from: safeFrom, to: safeTo, insert: text },
+        selection: EditorSelection.range(safeFrom, safeFrom + text.length),
+        scrollIntoView: true,
+      })
+      view.focus()
+    },
+    getFullText() {
+      return viewRef.current?.state.doc.toString() ?? ''
+    },
   }), [])
 
   useEffect(() => {
