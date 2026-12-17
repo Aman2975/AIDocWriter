@@ -1,4 +1,3 @@
-const { activeConfig } = require('./public/icon.svg');
 import type { Config } from 'tailwindcss'
 
 /** Local design tokens (previously imported from simple-shared). */
@@ -70,5 +69,4 @@ export default {
   content: ['./src/**/*.{ts,tsx}'],
   theme: sharedTheme,
   plugins: [],
-  customEngine: activeConfig
 } satisfies Config

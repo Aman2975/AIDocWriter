@@ -48,7 +48,9 @@ app.get('*', (_req, res) => {
 })
 
 server.listen(PORT, () => {
+  const indexPath = resolve(__dirname, '../dist/index.html')
   console.log(`My Editor running at http://localhost:${PORT}`)
+  console.log(`Frontend bundle (${indexPath}): ${existsSync(indexPath) ? 'found' : 'MISSING'}`)
   if (process.env.DATA_FILE) {
     console.log(`Default file: ${process.env.DATA_FILE}`)
   }
