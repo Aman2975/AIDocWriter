@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt on deploy via `npm run build`)
+dist/
+
+# Environment variables & secrets
+.env*
+.env.example
+.env.local
+.env.*.local
+
+# Logs & debug files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Runtime uploads, temp files & local version snapshots
+uploads/
+tmp/
+.versions/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
